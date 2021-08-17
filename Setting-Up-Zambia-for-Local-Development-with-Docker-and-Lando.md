@@ -175,4 +175,11 @@ lando php add_zambia_users.php add_me.csv
 ### Step 9: Log in to Zambia
 After all that, you've probably forgotten your site URL. To see it again, enter `lando info`.
 
-Open one of the URLs displayed.
+Open one of the URLs shown.
+
+You should now get the Zambia login page.
+
+### Step 10: Enable debugging in VSCode
+You now have a working application, but there are a few more steps to add the ability to trace code in your editor, which makes development a lot easier. The exact steps depend on your editor, and most are documented on the Lando help pages.
+
+This guide gives clear instructions on how to set up debugging with VSCode, which is free and has become a great editor for PHP: [Using Lando with VSCode](https://docs.lando.dev/guides/lando-with-vscode.html#getting-started)
