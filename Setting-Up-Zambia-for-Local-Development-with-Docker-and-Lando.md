@@ -2,7 +2,7 @@
 ## About Docker
 Docker is a platform for running software in containers that are isolated from the host operating system. It allows all the software needed for a development to be set up without impacting other software that may be installed on your computer, making it easy for each project to have exactly the components it requires.
 ## About Lando
-Lando is built on Docker, and makes it easy to set up the Docker environment required for a project, allowing complex setups to be created with a single command. It allows the developer to hide details that aren't needed while giving access to the fill Docker build process when required.
+Lando is built on Docker, and makes it easy to set up the Docker environment required for a project, allowing complex setups to be created with a single command. It allows the developer to hide details that aren't needed while giving access to the full Docker build process when required.
 
 ## How to set up Zambia with Lando
 ### Step 1: Install Docker and Lando
