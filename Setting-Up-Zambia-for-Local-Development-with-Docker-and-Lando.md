@@ -90,7 +90,25 @@ $ lando info
     hasCerts: false,
     hostnames: [ 'database.zambia.internal' ] } ]
 ```
-Suppose we want PHP 7.4 instead of 7.3, and MariaDB instead of MySQL? Well we can change that in our Lando file. Just edit `.lando.yml` and add the lines:
+Suppose we want PHP 7.4 instead of 7.3, and MariaDB instead of MySQL? Well we can change that in our Lando file. Just edit `.lando.yml` and add the following lines to the config section:
+```
+  php: 7.4
+  database: mariadb
+```
+For Zambia, we need to add the XSL module to PHP. To do this, we need to add a new `services` section to the Lando file. This will tell Lando to build a custom version of PHP when we rebuild our project. This can take a couple of minutes, but fortunately we shouldn't need to rebuild too often. The new section should look like this:
+```
+services:
+  appserver:
+    build_as_root:
+      - apt update -y
+      - apt install libxslt1-dev -y
+      - docker-php-ext-install xsl
+```
+Finally, we're going to want to enable debugging. This will allow various debugging functions, but most useful is the ability to step through code in our editor. To do this we add a new line to the `config` section of our Lando file.
+```
+  xdebug: true
+```
+When we're done, the whole `.lando.yml` file should look like this:
 ```
 name: zambia
 recipe: lemp
@@ -98,10 +116,17 @@ config:
   webroot: webpages
   php: 7.4
   database: mariadb
+  xdebug: true
+services:
+  appserver:
+    build_as_root:
+      - apt update -y
+      - apt install libxslt1-dev -y
+      - docker-php-ext-install xsl
 ```
 There are many other setting you can enter in this file to tweak your Lando environment. And many recipies that get you going quickly for specific projects.
 
-To make these changes take effect, run the command `lando rebuild`. This will rebuild the environment your project runs in, but it won't lose any data.
+To make these changes take effect, run the command `lando rebuild`. This will rebuild the environment your project runs in, but it won't lose any data, so you can run it any time you need to change the environment.
 
 ### Step 5: Start Your Lando Project
 So far we've built the Lando environment, but nothing is running yet. To get it to run, we need to use the following command:
